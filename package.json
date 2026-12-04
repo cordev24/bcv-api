@@ -1,24 +1,22 @@
 {
   "name": "bcv-api",
   "version": "1.0.0",
-  "description": "API REST de Tasas Oficiales del BCV",
-  "type": "module",
-  "main": "src/server.js",
+  "description": "",
+  "main": "app.js",
   "scripts": {
-    "dev": "nodemon --env-file=.env src/server.js",
-    "start": "node --env-file=.env src/server.js",
-    "test": "node --test tests/**/*.test.js"
+    "start": "node app.js",
+    "dev": "node app.js"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.21.2",
-    "linkedom": "^0.18.5",
-    "lru-cache": "^11.0.2",
-    "mongoose": "^8.8.0",
+    "cors": "^2.8.6",
+    "express": "^4.18.2",
+    "linkedom": "^0.16.8",
+    "lru-cache": "^7.18.3",
+    "mongoose": "^6.12.9",
     "node-cron": "^3.0.3",
-    "undici": "^6.21.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.7"
+    "node-fetch": "^2.7.0"
   }
 }
