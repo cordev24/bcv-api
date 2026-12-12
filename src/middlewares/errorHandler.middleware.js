@@ -1,5 +1,11 @@
+Eimport fs from 'fs';
+import path from 'path';
+
+const logDir = path.resolve('logs');
+const logFilePath = path.join(logDir, 'errors.log');
+
 export const errorHandler = (err, req, res, next) => {
-  let statusCode = err.statusCode || 500;
+  let statusCode = err.statusCode || 500;e
   let message = err.message || 'Error interno del servidor';
   let errors = null;
 
@@ -32,8 +38,10 @@ export const errorHandler = (err, req, res, next) => {
     }));
   }
 
-  // Registro en consola para depuración en servidor
-  console.error(`[Error ${statusCode}] ${err.name || 'Error'}: ${message}`);
+  // Se guarda en archivo sin mostrarse en consola
+  const lineaLog = `[${new Date().toISOString()}] [Error ${statusCode}] ${err.name || 'Error'}: ${message} | ${req.method} ${req.originalUrl}\n`;
+  fs.mkdirSync(logDir, { recursive: true });
+  fs.appendFileSync(logFilePath, lineaLog, 'utf8');
 
   // Respuesta JSON uniforme al cliente
   const respuesta = {

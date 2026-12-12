@@ -36,19 +36,10 @@ const limitacionAccesoSchema = new mongoose.Schema(
       default: null,
       min: [0, 'El monto máximo diario no puede ser menor que 0'],
     },
-    montoAcumuladoDia: {
-      type: Number,
-      default: 0,
-      min: [0, 'El monto acumulado del día no puede ser menor que 0'],
-    },
-    fechaVentana: {
-      type: Date,
-      default: Date.now,
-    },
     fechaDia: {
       type: String,
-      default: null,
       trim: true,
+      default: null,
     },
     bloqueado: {
       type: Boolean,
