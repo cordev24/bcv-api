@@ -19,3 +19,4 @@ test('BcvScraperService obtenerTasas debe consultar y retornar las tasas exitosa
   assert.strictEqual(resultado.tasas.USD.codigo, 'USD');
   assert.strictEqual(typeof resultado.tasas.USD.valor, 'number');
 });
+// linea adicional sin funcionamiento para mostrar coml subir cambios
